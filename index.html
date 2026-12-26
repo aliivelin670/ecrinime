@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İyi Ki Doğdun Sevgilim ❤️</title>
+    <title>İyi Ki Doğdun Ecrin’im ❤️</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
@@ -139,7 +139,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 90px 20px 60px;
+            padding: 90px 20px 80px;
             text-align: center;
             opacity: 0;
             transition: opacity 1.4s ease;
@@ -151,7 +151,7 @@
 
         #main-site h2 {
             font-family: 'Dancing Script', cursive;
-            font-size: 3.4rem;
+            font-size: 3.6rem;
             color: #d8b4fe;
             margin-bottom: 10px;
             text-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
@@ -171,9 +171,9 @@
             padding: 30px 25px;
             backdrop-filter: blur(12px);
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
-            max-width: 650px;
+            max-width: 680px;
             width: 100%;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
 
         .countdown-label {
@@ -221,6 +221,89 @@
             padding: 10px 0;
         }
 
+        /* --- ECRİN'E ÖZEL NOT KARTI --- */
+        .love-note-card {
+            background: linear-gradient(145deg, rgba(34, 16, 56, 0.75), rgba(16, 10, 28, 0.85));
+            border: 1px solid rgba(192, 132, 252, 0.28);
+            border-radius: 24px;
+            padding: 32px 28px;
+            max-width: 680px;
+            width: 100%;
+            margin-bottom: 40px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            text-align: left;
+            position: relative;
+        }
+
+        .note-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #e9d5ff;
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+
+        .note-text {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: #e4e4e7;
+            margin-bottom: 20px;
+        }
+
+        .note-sign {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.9rem;
+            color: #c084fc;
+            text-align: right;
+        }
+
+        /* --- 3'LÜ KÜÇÜK DETAY KARTLARI --- */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 680px;
+            width: 100%;
+            margin-bottom: 45px;
+        }
+
+        .detail-card {
+            background: rgba(20, 12, 34, 0.6);
+            border: 1px solid rgba(168, 85, 247, 0.22);
+            border-radius: 20px;
+            padding: 22px 16px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(192, 132, 252, 0.55);
+        }
+
+        .detail-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .detail-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #e9d5ff;
+            margin-bottom: 6px;
+        }
+
+        .detail-desc {
+            font-size: 0.82rem;
+            color: #a1a1aa;
+            line-height: 1.5;
+        }
+
         /* --- MİNİ MÜZİK ÇALAR (Görsel 1 Stili) --- */
         .music-mini-pill {
             position: fixed;
@@ -239,7 +322,6 @@
             transition: opacity 0.5s ease;
         }
 
-        /* Canlı Ekolayzır Çubukları */
         .eq-bars {
             display: flex;
             align-items: flex-end;
@@ -307,7 +389,7 @@
             color: #fff;
         }
 
-        /* --- GENİŞLETİLMİŞ ÇALMA LİSTESİ PANELİ (Görsel 2 Stili) --- */
+        /* --- GENİŞLETİLMİŞ ÇALMA LİSTESİ PANELİ --- */
         .playlist-panel {
             position: fixed;
             top: 78px;
@@ -334,7 +416,6 @@
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* Üst Kısım (Şu An Çalan) */
         .panel-header {
             padding: 18px;
             background: linear-gradient(180deg, #1b0f2f 0%, #0d0816 100%);
@@ -400,7 +481,6 @@
             background: rgba(255, 255, 255, 0.14);
         }
 
-        /* Kontroller ve Ses Barı */
         .controls-row {
             display: flex;
             align-items: center;
@@ -464,7 +544,6 @@
             cursor: pointer;
         }
 
-        /* Çalma Listesi Başlığı & Liste */
         .playlist-header {
             display: flex;
             justify-content: space-between;
@@ -551,6 +630,7 @@
         @media (max-width: 600px) {
             .main-title { font-size: 2.8rem; }
             .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+            .details-grid { grid-template-columns: 1fr; }
             .music-mini-pill { top: 14px; right: 14px; }
             .playlist-panel { top: 70px; right: 14px; }
         }
@@ -565,14 +645,14 @@
     <div id="intro-screen">
         <div class="particles" id="particles"></div>
         <div class="intro-content">
-            <div class="subtitle">Senin İçin Özel Bir Gün...</div>
+            <div class="subtitle">30 Aralık · Senin İçin Özel Bir Gün...</div>
             <h1 class="main-title">
                 <span id="typewriter"></span><span class="typing-cursor"></span>
             </h1>
             <p class="intro-desc">
-                Birlikte biriktirdiğimiz en güzel anılara ve seninle geçecek nice yıllara küçük bir yolculuk yapmaya hazır mısın?
+                Birlikte biriktirdiğimiz en güzel anılara ve seninle geçecek nice yıllara küçük bir yolculuk yapmaya hazır mısın Ecrin’im?
             </p>
-            <button class="enter-btn" onclick="openSite()">Sürprizi Aç</button>
+            <button class="enter-btn" onclick="openSite()">Sürprizi Aç ❤️</button>
         </div>
     </div>
 
@@ -584,9 +664,7 @@
             <span class="eq-bar"></span>
             <span class="eq-bar"></span>
         </div>
-        <button class="mini-play-btn" onclick="togglePlay()" id="mini-play-icon" title="Oynat / Duraklat">
-            <!-- Play/Pause SVG JS ile güncellenir -->
-        </button>
+        <button class="mini-play-btn" onclick="togglePlay()" id="mini-play-icon" title="Oynat / Duraklat"></button>
         <div class="mini-divider"></div>
         <button class="mini-list-btn" onclick="togglePlaylist()" title="Çalma Listesi">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -614,7 +692,7 @@
                 </div>
                 <div class="track-meta">
                     <div class="track-title" id="current-title">Şarkı Adı</div>
-                    <div class="track-artist" id="current-artist">Sanatçı · 1/5</div>
+                    <div class="track-artist" id="current-artist">Sanatçı · 1/1</div>
                 </div>
                 <button class="close-panel-btn" onclick="togglePlaylist()">✕</button>
             </div>
@@ -626,9 +704,7 @@
                         <line x1="5" y1="19" x2="5" y2="5"></line>
                     </svg>
                 </button>
-                <button class="ctrl-btn primary" onclick="togglePlay()" id="panel-play-icon" title="Oynat / Duraklat">
-                    <!-- JS ile güncellenir -->
-                </button>
+                <button class="ctrl-btn primary" onclick="togglePlay()" id="panel-play-icon" title="Oynat / Duraklat"></button>
                 <button class="ctrl-btn" onclick="nextSong()" title="Sonraki">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <polygon points="5 4 15 12 5 20 5 4"></polygon>
@@ -651,19 +727,17 @@
             <span id="song-count">0 ŞARKI</span>
         </div>
 
-        <div class="song-list" id="song-list">
-            <!-- Şarkılar JS ile doldurulur -->
-        </div>
+        <div class="song-list" id="song-list"></div>
     </div>
 
     <!-- ASIL SİTE -->
     <div id="main-site">
-        <h2>Hoş Geldin Sevgilim!</h2>
-        <p class="site-sub">Sağ üstteki müzik çalardan bizim şarkılarımızı dinleyebilirsin.</p>
+        <h2>Hoş Geldin Ecrin’im!</h2>
+        <p class="site-sub">Sağ üstteki müzik çalardan bizim şarkımızı açıp tadını çıkarabilirsin.</p>
 
         <!-- 30 ARALIK GERİ SAYIM SAYACI -->
         <div class="countdown-wrapper">
-            <div class="countdown-label">30 Aralık'a — Doğum Gününe Kalan Süre</div>
+            <div class="countdown-label">30 Aralık · Ecrin’imin Doğum Gününe Kalan Süre</div>
             <div class="countdown-grid" id="countdown-grid">
                 <div class="time-box">
                     <span class="time-num" id="days">00</span>
@@ -684,17 +758,45 @@
             </div>
         </div>
 
-        <p style="color: #71717a; font-size: 0.95rem;">Bir sonraki adımda buraya fotoğraflı anılarımızı ve doğum günü notunu ekleyeceğiz.</p>
+        <!-- ÖZEL NOT KARTI -->
+        <div class="love-note-card">
+            <span class="note-badge">Sana Küçük Bir Not</span>
+            <p class="note-text">
+                Canım Ecrin’im, hayatıma girdiğin günden beri her anım daha anlamlı, her gülüşüm daha gerçek. 
+                Birlikte geçirdiğimiz her dakika benim için çok kıymetli. Doğum günün kutlu olsun, iyi ki varsın, 
+                iyi ki benimlesin. Nice mutlu, huzurlu ve hep yan yana olduğumuz yıllarımız olsun...
+            </p>
+            <div class="note-sign">Seni Çok Seviyorum ❤️</div>
+        </div>
+
+        <!-- 3'LÜ DETAY KARTLARI -->
+        <div class="details-grid">
+            <div class="detail-card">
+                <span class="detail-icon">✨</span>
+                <div class="detail-title">Gülüşün</div>
+                <div class="detail-desc">En kötü günümü bile bir saniyede güzelleştiren tek şey.</div>
+            </div>
+            <div class="detail-card">
+                <span class="detail-icon">💜</span>
+                <div class="detail-title">Varlığın</div>
+                <div class="detail-desc">Yanımda olman bile içime huzur vermeye yetiyor.</div>
+            </div>
+            <div class="detail-card">
+                <span class="detail-icon">♾️</span>
+                <div class="detail-title">Biz</div>
+                <div class="detail-desc">Birlikte biriktireceğimiz daha çok anı ve güzel yıllar var.</div>
+            </div>
+        </div>
+
+        <p style="color: #71717a; font-size: 0.9rem;">Bir sonraki adımda buraya fotoğraflı anılarımızı ekleyeceğiz.</p>
     </div>
 
     <script>
         /* ==========================================
            BURADAN ŞARKILARINI KOLAYCA EKLE / DÜZENLE
-           mp3 dosyalarını index.html ile aynı klasöre "muzikler"
-           klasörü açıp içine atabilirsin (ör: "muzikler/sarki1.mp3")
         ========================================== */
         const playlist = [
-            { title: "Müslüm Gürsen Seni Yazdım", artist: "müslüm gürses", src: "muzikler/sarki1.mp3" }
+            { title: "Seni Yazdım", artist: "Müslüm Gürses", src: "muzikler/sarki1.mp3" }
         ];
 
         let currentIndex = 0;
@@ -780,7 +882,6 @@
             document.getElementById("playlist-panel").classList.toggle("open");
         }
 
-        // Şarkı bitince otomatik sonrakine geç
         audio.addEventListener("ended", nextSong);
 
         /* --- 30 ARALIK 2026 GERİ SAYIM --- */
@@ -792,7 +893,7 @@
 
             if (distance <= 0) {
                 document.getElementById("countdown-grid").innerHTML =
-                    `<div class="birthday-arrived" style="grid-column: span 4;">İyi Ki Doğdun Sevgilim! 🎉</div>`;
+                    `<div class="birthday-arrived" style="grid-column: span 4;">İyi Ki Doğdun Ecrin’im! 🎉</div>`;
                 return;
             }
 
@@ -811,7 +912,7 @@
         updateCountdown();
 
         /* --- AÇILIŞ EKRANI & DAKTİLO --- */
-        const text = "İyi Ki Doğdun Sevgilim";
+        const text = "İyi Ki Doğdun Ecrin’im";
         const typewriterElement = document.getElementById("typewriter");
         let tIndex = 0;
 
@@ -842,7 +943,7 @@
             const intro = document.getElementById("intro-screen");
             const mainSite = document.getElementById("main-site");
             intro.classList.add("hide");
-            playAudio(); // Butona basınca müziği başlat
+            playAudio();
             setTimeout(() => {
                 intro.style.display = "none";
                 mainSite.classList.add("visible");
