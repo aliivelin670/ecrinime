@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi Ki Doğdun Sevgilim ❤️</title>
+    <!-- Şık Yazı Tipleri -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0d0d1a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* --- AÇILIŞ EKRANI (INTRO) --- */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(circle at center, #2b1038 0%, #0d0d1a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 9999;
+            transition: opacity 1.2s ease, transform 1.2s ease;
+            overflow: hidden;
+        }
+
+        #intro-screen.hide {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        /* Arka planda uçuşan kalpler / parçacıklar */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            color: rgba(255, 107, 129, 0.6);
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* İçerik Kutusu */
+        .intro-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            max-width: 700px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #ffb8c6;
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards 0.5s;
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.2rem;
+            color: #ff6b81;
+            text-shadow: 0 0 20px rgba(255, 107, 129, 0.5);
+            margin-bottom: 20px;
+            min-height: 90px;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 3.5rem;
+            background-color: #ff6b81;
+            margin-left: 5px;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        .intro-desc {
+            font-size: 1.1rem;
+            color: #dcdde1;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards 3.2s;
+        }
+
+        /* Parlayan ve Nabız Atan Buton */
+        .enter-btn {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 71, 87, 0.6);
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards 4s, pulse 2s infinite 4s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 35px rgba(255, 107, 129, 0.9);
+        }
+
+        /* --- ASIL SİTE İÇERİĞİ (Şimdilik Taslak) --- */
+        #main-site {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        #main-site.visible {
+            opacity: 1;
+        }
+
+        #main-site h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff6b81;
+            margin-bottom: 15px;
+        }
+
+        #main-site p {
+            color: #a4b0be;
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        /* Animasyonlar */
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 71, 87, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 600px) {
+            .main-title { font-size: 2.8rem; }
+            .typing-cursor { height: 2.2rem; }
+            .subtitle { font-size: 0.9rem; }
+            .enter-btn { padding: 14px 35px; font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AÇILIŞ EKRANI -->
+    <div id="intro-screen">
+        <div class="particles" id="particles"></div>
+
+        <div class="intro-content">
+            <div class="subtitle">Senin İçin Özel Bir Gün...</div>
+            <h1 class="main-title">
+                <span id="typewriter"></span><span class="typing-cursor"></span>
+            </h1>
+            <p class="intro-desc">
+                Birlikte biriktirdiğimiz en güzel anılara ve seninle geçecek nice yıllara küçük bir yolculuk yapmaya hazır mısın?
+            </p>
+            <button class="enter-btn" onclick="openSite()">Sürprizi Aç ❤️</button>
+        </div>
+    </div>
+
+    <!-- ASIL SİTE (Anıların ve diğer bölümlerin geleceği yer) -->
+    <div id="main-site">
+        <h2>Hoş Geldin Sevgilim!</h2>
+        <p>Açılış ekranı başarıyla geçildi. Bir sonraki adımda buraya fotoğraflarımızı, anılarımızı, müzik çaları ve doğum günü notunu ekleyeceğiz.</p>
+    </div>
+
+    <script>
+        // 1. Daktilo Efekti
+        const text = "İyi Ki Doğdun Sevgilim";
+        const typewriterElement = document.getElementById("typewriter");
+        let index = 0;
+
+        function typeWriter() {
+            if (index < text.length) {
+                typewriterElement.innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 110); // Yazma hızı
+            }
+        }
+
+        // Sayfa yüklenince daktiloyu başlat
+        window.onload = () => {
+            setTimeout(typeWriter, 900);
+            createParticles();
+        };
+
+        // 2. Arka planda süzülen kalpler/yıldızlar
+        function createParticles() {
+            const container = document.getElementById("particles");
+            const symbols = ["❤️", "✨", "💖", "🌸"];
+            
+            for (let i = 0; i < 25; i++) {
+                const span = document.createElement("span");
+                span.className = "particle";
+                span.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                span.style.left = Math.random() * 100 + "vw";
+                span.style.fontSize = (Math.random() * 18 + 10) + "px";
+                span.style.animationDuration = (Math.random() * 8 + 6) + "s";
+                span.style.animationDelay = (Math.random() * 5) + "s";
+                container.appendChild(span);
+            }
+        }
+
+        // 3. Butona basınca açılışı kapatıp asıl siteyi açma
+        function openSite() {
+            const intro = document.getElementById("intro-screen");
+            const mainSite = document.getElementById("main-site");
+
+            // Açılış perdesini yumuşakça kaybet
+            intro.classList.add("hide");
+            
+            // Asıl siteyi görünür yap
+            setTimeout(() => {
+                intro.style.display = "none";
+                mainSite.classList.add("visible");
+            }, 1100);
+        }
+    </script>
+
+</body>
+</html>
